@@ -1,0 +1,62 @@
+services:
+  frontend:
+    build: ./frontend
+    # Host port 3000 belongs to another project. Only Compose uses 3100.
+    command: ["sh", "-ec", "sed -i s/backend:3000/backend:3100/g /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'"]
+    image: localhost:5000/ssed-frontend:1.0.0
+    ports:
+      - "127.0.0.1:80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [app-net]
+  backend:
+    build: ./backend
+    image: localhost:5000/ssed-backend:1.0.0
+    env_file: .env
+    environment:
+      PORT: "3100"
+    expose: ["3100"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+    restart: unless-stopped
+    networks: [app-net]
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    restart: unless-stopped
+    networks: [app-net]
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks: [app-net]
+networks:
+  app-net:
+    driver: bridge
+volumes:
+  pgdata:

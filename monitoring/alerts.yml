@@ -1,0 +1,17 @@
+groups:
+  - name: taskflow
+    rules:
+      - alert: TaskFlowHighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="taskflow"}[1m]))) > 0.5
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: TaskFlow p95 latency exceeds 500 ms
+      - alert: TaskFlowBackendDown
+        expr: up{job="taskflow"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: TaskFlow backend metrics endpoint is unreachable

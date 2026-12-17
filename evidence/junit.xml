@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="SSED-DevOps-Labs" tests="38" failures="9" skipped="21" timestamp="2026-12-17T13:42:06">
+  <testcase classname="lab1" name="TC1.1: Dockerfiles exist for frontend/backend &amp; pass syntax audit" time="0.208"></testcase>
+  <testcase classname="lab1" name="TC1.2: Compose AST: shared user-defined bridge, depends_on &amp; restart" time="0.207">
+    <skipped message="SKIPPED: docker or jq not installed"/>
+  </testcase>
+  <testcase classname="lab1" name="TC1.3: Compose AST: backend publishes zero external host ports" time="0.209">
+    <skipped message="SKIPPED: docker or jq not installed"/>
+  </testcase>
+  <testcase classname="lab1" name="TC1.4: Runtime: frontend &amp; backend containers running with 0 restarts" time="0.204">
+    <skipped message="SKIPPED: docker or jq not installed"/>
+  </testcase>
+  <testcase classname="lab1" name="TC1.5: Runtime: containers share non-default custom bridge network" time="0.206">
+    <skipped message="SKIPPED: docker or jq not installed"/>
+  </testcase>
+  <testcase classname="lab1" name="TC1.6: Runtime: internal DNS resolves backend service &amp; TCP connects" time="0.206">
+    <skipped message="SKIPPED: docker not installed"/>
+  </testcase>
+  <testcase classname="lab1" name="TC1.7: Security: backend port unreachable from host network" time="0.205">
+    <skipped message="SKIPPED: docker not installed"/>
+  </testcase>
+  <testcase classname="lab1" name="TC1.8: Nginx syntax valid &amp; forwarding headers configured" time="0.205">
+    <skipped message="SKIPPED: Neither NGINX_CONTAINER nor any containerized/host nginx available"/>
+  </testcase>
+  <testcase classname="lab1" name="TC1.9: Nginx live HTTP proxy serves frontend &amp; forwards API upstream" time="0.205">
+    <failure message="ASSERTION FAILED: HTTP check failed for http://127.0.0.1:80 (expected regex=200|301|302|304, got=000) "/>
+  </testcase>
+  <testcase classname="lab2" name="TC2.1: Image references follow registry + SemVer tagging convention" time="0.204"></testcase>
+  <testcase classname="lab2" name="TC2.2: OCI manifests pullable from container registry" time="0.206">
+    <skipped message="SKIPPED: docker, jq or curl not installed"/>
+  </testcase>
+  <testcase classname="lab2" name="TC2.3: VM endpoint returns healthy HTTP response" time="0.205">
+    <skipped message="SKIPPED: VM_PUBLIC_IP not configured"/>
+  </testcase>
+  <testcase classname="lab2" name="TC2.4: VM firewall blocks restricted backend/database ports" time="0.208">
+    <skipped message="SKIPPED: VM_PUBLIC_IP not configured"/>
+  </testcase>
+  <testcase classname="lab2" name="TC2.5: VM SSH audit confirms published registry containers" time="0.205">
+    <skipped message="SKIPPED: SSH credentials (VM_SSH_USER/VM_SSH_KEY) not provided"/>
+  </testcase>
+  <testcase classname="lab3" name="TC3.1: Terraform files present &amp; pass strict HCL formatting check" time="0.206"></testcase>
+  <testcase classname="lab3" name="TC3.2: Zero hardcoded secrets/keys &amp; state excluded via .gitignore" time="0.204"></testcase>
+  <testcase classname="lab3" name="TC3.3: Terraform init &amp; validate pass with 0 errors" time="9.890">
+    <failure message="    }   ] } (expected='true', actual='false') "/>
+  </testcase>
+  <testcase classname="lab3" name="TC3.4: HCL defines provider, compute/container, network, tags &amp; out" time="0.207"></testcase>
+  <testcase classname="lab3" name="TC3.5: Idempotency check: terraform plan returns exit code 0" time="7.070">
+    <failure message="ASSERTION FAILED: Terraform plan is not idempotent or errored (exit_code=1; expected 0 = zero drift) (expected='0', actual='1') "/>
+  </testcase>
+  <testcase classname="lab3" name="TC3.6: State tracks live resources (or verified clean destroy log)" time="0.205">
+    <failure message="ASSERTION FAILED: Expected &gt;=2 provisioned resources in Terraform state (expected &gt;= 2, actual=0) "/>
+  </testcase>
+  <testcase classname="lab4" name="TC4.1: K8s YAML manifests contain Deployment, Service &amp; core fields" time="0.205"></testcase>
+  <testcase classname="lab4" name="TC4.2: Server-side dry-run passes against Kubernetes API server" time="0.204">
+    <skipped message="SKIPPED: kubectl not installed"/>
+  </testcase>
+  <testcase classname="lab4" name="TC4.3: Deployment meets min replicas with 0 unavailable Pods" time="0.207">
+    <skipped message="SKIPPED: kubectl or jq not installed"/>
+  </testcase>
+  <testcase classname="lab4" name="TC4.4: All selector-matched Pods are Running and Ready" time="0.204">
+    <skipped message="SKIPPED: kubectl or jq not installed"/>
+  </testcase>
+  <testcase classname="lab4" name="TC4.5: Service exposes Pods via valid type &amp; ready Endpoint IPs" time="0.204">
+    <skipped message="SKIPPED: kubectl or jq not installed"/>
+  </testcase>
+  <testcase classname="lab4" name="TC4.6: Chaos test: Pod deletion triggers self-healing with new UID" time="0.206">
+    <skipped message="SKIPPED: kubectl or jq not installed"/>
+  </testcase>
+  <testcase classname="lab4" name="TC4.7: Live HTTP traffic succeeds through Kubernetes Service" time="0.208">
+    <skipped message="SKIPPED: kubectl or curl not installed"/>
+  </testcase>
+  <testcase classname="lab5" name="TC5.1: Helm chart layout valid &amp; passes 'helm lint --strict'" time="0.209"></testcase>
+  <testcase classname="lab5" name="TC5.2: Anti-hardcoding: --set overrides dynamically render templates" time="0.204"></testcase>
+  <testcase classname="lab5" name="TC5.3: Lifecycle [1/4]: Install v1 in sandbox creates Revision 1" time="0.203">
+    <skipped message="SKIPPED: helm, kubectl, or jq missing"/>
+  </testcase>
+  <testcase classname="lab5" name="TC5.4: Lifecycle [2/4]: Atomic upgrade to v2 creates Revision 2" time="0.205">
+    <skipped message="SKIPPED: Depends on TC5.3 sandbox install"/>
+  </testcase>
+  <testcase classname="lab5" name="TC5.5: Lifecycle [3/4]: Rollback to v1 creates monotonic Revision 3" time="0.206">
+    <skipped message="SKIPPED: Depends on TC5.3/TC5.4 sandbox"/>
+  </testcase>
+  <testcase classname="lab5" name="TC5.6: Lifecycle [4/4]: Uninstall cleanly removes all K8s orphans" time="0.205">
+    <skipped message="SKIPPED: Depends on TC5.3 sandbox"/>
+  </testcase>
+  <testcase classname="lab6" name="TC6.1: Prometheus healthy &amp; scraping &gt;=2 UP targets" time="0.206">
+    <failure message="ASSERTION FAILED: HTTP check failed for http://127.0.0.1:9090/-/healthy (expected regex=200, got=000) "/>
+  </testcase>
+  <testcase classname="lab6" name="TC6.2: PromQL queries return active app/host telemetry vectors" time="0.206">
+    <failure message="curl: (7) Failed to connect to 127.0.0.1 port 9090 after 0 ms: Could not connect to server ASSERTION FAILED: PromQL 'up == 1' returned no active series (actual='' is not an integer) "/>
+  </testcase>
+  <testcase classname="lab6" name="TC6.3: Prometheus alert rules cover latency &amp; downtime/error rates" time="0.207">
+    <failure message="curl: (7) Failed to connect to 127.0.0.1 port 9090 after 0 ms: Could not connect to server ASSERTION FAILED: Expected at least 2 Prometheus alerting rules (latency + downtime/error), found  (actual='' is not an integer) "/>
+  </testcase>
+  <testcase classname="lab6" name="TC6.4: Grafana healthy with verified Prometheus datasource" time="0.205">
+    <failure message="curl: (7) Failed to connect to 127.0.0.1 port 3002 after 0 ms: Could not connect to server ASSERTION FAILED: Grafana /api/health database not ok:  (expected='ok', actual='') "/>
+  </testcase>
+  <testcase classname="lab6" name="TC6.5: Grafana custom dashboard has &gt;=4 panels with live PromQL" time="0.205">
+    <failure message="curl: (7) Failed to connect to 127.0.0.1 port 3002 after 0 ms: Could not connect to server ASSERTION FAILED: No custom Grafana dashboards found "/>
+  </testcase>
+</testsuite>

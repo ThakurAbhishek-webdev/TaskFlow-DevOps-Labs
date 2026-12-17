@@ -1,0 +1,32 @@
+=== Terraform formatting ===
+PASS: Terraform HCL formatting
+=== Helm lint ===
+==> Linting helm/ssed-makeup
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+=== Helm template sentinel ===
+    port: 18443
+  replicas: 7
+        image: "localhost:5000/ssed-frontend:verify-tag-999"
+=== Backend JS syntax ===
+PASS: backend/src/app.js
+PASS: backend/src/auth.js
+PASS: backend/src/config.js
+PASS: backend/src/db.js
+PASS: backend/src/metrics.js
+PASS: backend/src/redis.js
+PASS: backend/src/server.js
+=== Bash syntax ===
+PASS
+=== Terraform provider diagnostic ===
+2026-12-17T13:45:42.529Z [ERROR] provider.terraform-provider-docker_v3.9.0: plugin init error: error="listen unix /tmp/plugin962994316: socket: operation not permitted" timestamp=2026-12-17T13:45:42.528Z
+Error: Failed to load plugin schemas
+=== YAML and dashboard structure ===
+docker-compose.yml 1 valid YAML documents
+vm/docker-compose.yml 1 valid YAML documents
+k8s/taskflow.yaml 11 valid YAML documents
+monitoring/compose.yml 1 valid YAML documents
+monitoring/prometheus.yml 1 valid YAML documents
+monitoring/alerts.yml 1 valid YAML documents
+PASS: K8s matching selectors, 3 frontend replicas, six non-empty Grafana panels

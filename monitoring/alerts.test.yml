@@ -1,0 +1,41 @@
+# Synthetic time-series unit tests; not live incident evidence.
+rule_files:
+  - alerts.yml
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'up{job="taskflow",instance="backend:3000"}'
+        values: '1 1 0 0 0 0 0 1 1'
+    alert_rule_test:
+      - eval_time: 15s
+        alertname: TaskFlowBackendDown
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: TaskFlowBackendDown
+        exp_alerts:
+          - exp_labels:
+              job: taskflow
+              instance: backend:3000
+              severity: critical
+            exp_annotations:
+              summary: TaskFlow backend metrics endpoint is unreachable
+      - eval_time: 40s
+        alertname: TaskFlowBackendDown
+        exp_alerts: []
+  - interval: 5s
+    input_series:
+      - series: 'http_request_duration_seconds_bucket{job="taskflow",le="0.5"}'
+        values: '0+0x10'
+      - series: 'http_request_duration_seconds_bucket{job="taskflow",le="1"}'
+        values: '0+10x10'
+      - series: 'http_request_duration_seconds_bucket{job="taskflow",le="+Inf"}'
+        values: '0+10x10'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: TaskFlowHighLatency
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: TaskFlow p95 latency exceeds 500 ms
