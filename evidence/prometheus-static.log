@@ -1,0 +1,8 @@
+Checking monitoring/alerts.yml
+  SUCCESS: 2 rules found
+
+  SUCCESS
+
+Checking monitoring/prometheus.yml
+ SUCCESS: monitoring/prometheus.yml is valid prometheus config file syntax
+

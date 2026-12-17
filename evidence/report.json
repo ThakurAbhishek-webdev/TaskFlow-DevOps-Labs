@@ -1,0 +1,393 @@
+{
+  "run_id": "ssed-verify-20261217-134141",
+  "timestamp": "2026-12-17T13:42:06+0000",
+  "summary": {
+    "passed": 8,
+    "failed": 9,
+    "skipped": 21,
+    "points_earned": 19,
+    "points_possible": 100
+  },
+  "tests": [
+    {
+      "id": "TC1.1",
+      "suite": "lab1",
+      "name": "Dockerfiles exist for frontend/backend & pass syntax audit",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 208,
+      "message": "Verified 2 Dockerfiles"
+    },
+    {
+      "id": "TC1.2",
+      "suite": "lab1",
+      "name": "Compose AST: shared user-defined bridge, depends_on & restart",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 207,
+      "message": "SKIPPED: docker or jq not installed"
+    },
+    {
+      "id": "TC1.3",
+      "suite": "lab1",
+      "name": "Compose AST: backend publishes zero external host ports",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 2,
+      "duration_ms": 209,
+      "message": "SKIPPED: docker or jq not installed"
+    },
+    {
+      "id": "TC1.4",
+      "suite": "lab1",
+      "name": "Runtime: frontend & backend containers running with 0 restarts",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 2,
+      "duration_ms": 204,
+      "message": "SKIPPED: docker or jq not installed"
+    },
+    {
+      "id": "TC1.5",
+      "suite": "lab1",
+      "name": "Runtime: containers share non-default custom bridge network",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 2,
+      "duration_ms": 206,
+      "message": "SKIPPED: docker or jq not installed"
+    },
+    {
+      "id": "TC1.6",
+      "suite": "lab1",
+      "name": "Runtime: internal DNS resolves backend service & TCP connects",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 2,
+      "duration_ms": 206,
+      "message": "SKIPPED: docker not installed"
+    },
+    {
+      "id": "TC1.7",
+      "suite": "lab1",
+      "name": "Security: backend port unreachable from host network",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 1,
+      "duration_ms": 205,
+      "message": "SKIPPED: docker not installed"
+    },
+    {
+      "id": "TC1.8",
+      "suite": "lab1",
+      "name": "Nginx syntax valid & forwarding headers configured",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 2,
+      "duration_ms": 205,
+      "message": "SKIPPED: Neither NGINX_CONTAINER nor any containerized/host nginx available"
+    },
+    {
+      "id": "TC1.9",
+      "suite": "lab1",
+      "name": "Nginx live HTTP proxy serves frontend & forwards API upstream",
+      "status": "FAIL",
+      "points": 0,
+      "max_points": 2,
+      "duration_ms": 205,
+      "message": "ASSERTION FAILED: HTTP check failed for http://127.0.0.1:80 (expected regex=200|301|302|304, got=000) "
+    },
+    {
+      "id": "TC2.1",
+      "suite": "lab2",
+      "name": "Image references follow registry + SemVer tagging convention",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 204,
+      "message": "Verified versioned registry references"
+    },
+    {
+      "id": "TC2.2",
+      "suite": "lab2",
+      "name": "OCI manifests pullable from container registry",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 206,
+      "message": "SKIPPED: docker, jq or curl not installed"
+    },
+    {
+      "id": "TC2.3",
+      "suite": "lab2",
+      "name": "VM endpoint returns healthy HTTP response",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 205,
+      "message": "SKIPPED: VM_PUBLIC_IP not configured"
+    },
+    {
+      "id": "TC2.4",
+      "suite": "lab2",
+      "name": "VM firewall blocks restricted backend/database ports",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 2,
+      "duration_ms": 208,
+      "message": "SKIPPED: VM_PUBLIC_IP not configured"
+    },
+    {
+      "id": "TC2.5",
+      "suite": "lab2",
+      "name": "VM SSH audit confirms published registry containers",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 2,
+      "duration_ms": 205,
+      "message": "SKIPPED: SSH credentials (VM_SSH_USER/VM_SSH_KEY) not provided"
+    },
+    {
+      "id": "TC3.1",
+      "suite": "lab3",
+      "name": "Terraform files present & pass strict HCL formatting check",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 206,
+      "message": "Found 1 .tf files; HCL formatting valid"
+    },
+    {
+      "id": "TC3.2",
+      "suite": "lab3",
+      "name": "Zero hardcoded secrets/keys & state excluded via .gitignore",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 204,
+      "message": "Zero hardcoded secrets detected in Terraform configs"
+    },
+    {
+      "id": "TC3.3",
+      "suite": "lab3",
+      "name": "Terraform init & validate pass with 0 errors",
+      "status": "FAIL",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 9890,
+      "message": "    }   ] } (expected='true', actual='false') "
+    },
+    {
+      "id": "TC3.4",
+      "suite": "lab3",
+      "name": "HCL defines provider, compute/container, network, tags & out",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 207,
+      "message": "HCL covers provider, compute/container, network/firewall, tags/labels, and output"
+    },
+    {
+      "id": "TC3.5",
+      "suite": "lab3",
+      "name": "Idempotency check: terraform plan returns exit code 0",
+      "status": "FAIL",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 7070,
+      "message": "ASSERTION FAILED: Terraform plan is not idempotent or errored (exit_code=1; expected 0 = zero drift) (expected='0', actual='1') "
+    },
+    {
+      "id": "TC3.6",
+      "suite": "lab3",
+      "name": "State tracks live resources (or verified clean destroy log)",
+      "status": "FAIL",
+      "points": 0,
+      "max_points": 2,
+      "duration_ms": 205,
+      "message": "ASSERTION FAILED: Expected >=2 provisioned resources in Terraform state (expected >= 2, actual=0) "
+    },
+    {
+      "id": "TC4.1",
+      "suite": "lab4",
+      "name": "K8s YAML manifests contain Deployment, Service & core fields",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 205,
+      "message": "Static Kubernetes manifest structure verified"
+    },
+    {
+      "id": "TC4.2",
+      "suite": "lab4",
+      "name": "Server-side dry-run passes against Kubernetes API server",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 2,
+      "duration_ms": 204,
+      "message": "SKIPPED: kubectl not installed"
+    },
+    {
+      "id": "TC4.3",
+      "suite": "lab4",
+      "name": "Deployment meets min replicas with 0 unavailable Pods",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 207,
+      "message": "SKIPPED: kubectl or jq not installed"
+    },
+    {
+      "id": "TC4.4",
+      "suite": "lab4",
+      "name": "All selector-matched Pods are Running and Ready",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 204,
+      "message": "SKIPPED: kubectl or jq not installed"
+    },
+    {
+      "id": "TC4.5",
+      "suite": "lab4",
+      "name": "Service exposes Pods via valid type & ready Endpoint IPs",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 204,
+      "message": "SKIPPED: kubectl or jq not installed"
+    },
+    {
+      "id": "TC4.6",
+      "suite": "lab4",
+      "name": "Chaos test: Pod deletion triggers self-healing with new UID",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 4,
+      "duration_ms": 206,
+      "message": "SKIPPED: kubectl or jq not installed"
+    },
+    {
+      "id": "TC4.7",
+      "suite": "lab4",
+      "name": "Live HTTP traffic succeeds through Kubernetes Service",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 208,
+      "message": "SKIPPED: kubectl or curl not installed"
+    },
+    {
+      "id": "TC5.1",
+      "suite": "lab5",
+      "name": "Helm chart layout valid & passes 'helm lint --strict'",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 209,
+      "message": "Helm chart structure valid and passed 'helm lint --strict'"
+    },
+    {
+      "id": "TC5.2",
+      "suite": "lab5",
+      "name": "Anti-hardcoding: --set overrides dynamically render templates",
+      "status": "PASS",
+      "points": 4,
+      "max_points": 4,
+      "duration_ms": 204,
+      "message": "Dynamic Go templating verified for tag, replicas, and service port"
+    },
+    {
+      "id": "TC5.3",
+      "suite": "lab5",
+      "name": "Lifecycle [1/4]: Install v1 in sandbox creates Revision 1",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 203,
+      "message": "SKIPPED: helm, kubectl, or jq missing"
+    },
+    {
+      "id": "TC5.4",
+      "suite": "lab5",
+      "name": "Lifecycle [2/4]: Atomic upgrade to v2 creates Revision 2",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 205,
+      "message": "SKIPPED: Depends on TC5.3 sandbox install"
+    },
+    {
+      "id": "TC5.5",
+      "suite": "lab5",
+      "name": "Lifecycle [3/4]: Rollback to v1 creates monotonic Revision 3",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 206,
+      "message": "SKIPPED: Depends on TC5.3/TC5.4 sandbox"
+    },
+    {
+      "id": "TC5.6",
+      "suite": "lab5",
+      "name": "Lifecycle [4/4]: Uninstall cleanly removes all K8s orphans",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 205,
+      "message": "SKIPPED: Depends on TC5.3 sandbox"
+    },
+    {
+      "id": "TC6.1",
+      "suite": "lab6",
+      "name": "Prometheus healthy & scraping >=2 UP targets",
+      "status": "FAIL",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 206,
+      "message": "ASSERTION FAILED: HTTP check failed for http://127.0.0.1:9090/-/healthy (expected regex=200, got=000) "
+    },
+    {
+      "id": "TC6.2",
+      "suite": "lab6",
+      "name": "PromQL queries return active app/host telemetry vectors",
+      "status": "FAIL",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 206,
+      "message": "curl: (7) Failed to connect to 127.0.0.1 port 9090 after 0 ms: Could not connect to server ASSERTION FAILED: PromQL 'up == 1' returned no active series (actual='' is not an integer) "
+    },
+    {
+      "id": "TC6.3",
+      "suite": "lab6",
+      "name": "Prometheus alert rules cover latency & downtime/error rates",
+      "status": "FAIL",
+      "points": 0,
+      "max_points": 4,
+      "duration_ms": 207,
+      "message": "curl: (7) Failed to connect to 127.0.0.1 port 9090 after 0 ms: Could not connect to server ASSERTION FAILED: Expected at least 2 Prometheus alerting rules (latency + downtime/error), found  (actual='' is not an integer) "
+    },
+    {
+      "id": "TC6.4",
+      "suite": "lab6",
+      "name": "Grafana healthy with verified Prometheus datasource",
+      "status": "FAIL",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": 205,
+      "message": "curl: (7) Failed to connect to 127.0.0.1 port 3002 after 0 ms: Could not connect to server ASSERTION FAILED: Grafana /api/health database not ok:  (expected='ok', actual='') "
+    },
+    {
+      "id": "TC6.5",
+      "suite": "lab6",
+      "name": "Grafana custom dashboard has >=4 panels with live PromQL",
+      "status": "FAIL",
+      "points": 0,
+      "max_points": 4,
+      "duration_ms": 205,
+      "message": "curl: (7) Failed to connect to 127.0.0.1 port 3002 after 0 ms: Could not connect to server ASSERTION FAILED: No custom Grafana dashboards found "
+    }
+  ]
+}

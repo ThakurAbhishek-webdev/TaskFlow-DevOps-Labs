@@ -1,0 +1,137 @@
+[INFO]  Starting TaskFlow (SSED-ESE-Mock) Verification Framework v2.3.0-localhost (run=ssed-verify-20261217-134141)
+[INFO]  Suites=all | Destructive=true | Strict=true | Timeout=90s
+
+======================================================================
+  SUITE 1: Lab 1 — Docker Compose, Bridge Network & Nginx Reverse Proxy
+======================================================================
+  [PASS] TC1.1  ( 2/ 2 pts |   208ms) Dockerfiles exist for frontend/backend & pass syntax audit
+         | Verified 2 Dockerfiles
+  [SKIP] TC1.2  ( 0/ 3 pts |   207ms) Compose AST: shared user-defined bridge, depends_on & restart -> SKIPPED: docker or jq not installed
+         | SKIPPED: docker or jq not installed
+  [SKIP] TC1.3  ( 0/ 2 pts |   209ms) Compose AST: backend publishes zero external host ports -> SKIPPED: docker or jq not installed
+         | SKIPPED: docker or jq not installed
+  [SKIP] TC1.4  ( 0/ 2 pts |   204ms) Runtime: frontend & backend containers running with 0 restarts -> SKIPPED: docker or jq not installed
+         | SKIPPED: docker or jq not installed
+  [SKIP] TC1.5  ( 0/ 2 pts |   206ms) Runtime: containers share non-default custom bridge network -> SKIPPED: docker or jq not installed
+         | SKIPPED: docker or jq not installed
+  [SKIP] TC1.6  ( 0/ 2 pts |   206ms) Runtime: internal DNS resolves backend service & TCP connects -> SKIPPED: docker not installed
+         | SKIPPED: docker not installed
+  [SKIP] TC1.7  ( 0/ 1 pts |   205ms) Security: backend port unreachable from host network -> SKIPPED: docker not installed
+         | SKIPPED: docker not installed
+  [SKIP] TC1.8  ( 0/ 2 pts |   205ms) Nginx syntax valid & forwarding headers configured -> SKIPPED: Neither NGINX_CONTAINER nor any containerized/host nginx available
+         | SKIPPED: Neither NGINX_CONTAINER nor any containerized/host nginx available
+  [FAIL] TC1.9  ( 0/ 2 pts |   205ms) Nginx live HTTP proxy serves frontend & forwards API upstream
+         ↳ ASSERTION FAILED: HTTP check failed for http://127.0.0.1:80 (expected regex=200|301|302|304, got=000) 
+         | ASSERTION FAILED: HTTP check failed for http://127.0.0.1:80 (expected regex=200|301|302|304, got=000)
+
+======================================================================
+  SUITE 2: Lab 2 — Container Registry & Local VM Deployment
+======================================================================
+  [PASS] TC2.1  ( 2/ 2 pts |   204ms) Image references follow registry + SemVer tagging convention
+         | Verified versioned registry references
+  [SKIP] TC2.2  ( 0/ 3 pts |   206ms) OCI manifests pullable from container registry -> SKIPPED: docker, jq or curl not installed
+         | SKIPPED: docker, jq or curl not installed
+  [SKIP] TC2.3  ( 0/ 3 pts |   205ms) VM endpoint returns healthy HTTP response -> SKIPPED: VM_PUBLIC_IP not configured
+         | SKIPPED: VM_PUBLIC_IP not configured
+  [SKIP] TC2.4  ( 0/ 2 pts |   208ms) VM firewall blocks restricted backend/database ports -> SKIPPED: VM_PUBLIC_IP not configured
+         | SKIPPED: VM_PUBLIC_IP not configured
+  [SKIP] TC2.5  ( 0/ 2 pts |   205ms) VM SSH audit confirms published registry containers -> SKIPPED: SSH credentials (VM_SSH_USER/VM_SSH_KEY) not provided
+         | SKIPPED: SSH credentials (VM_SSH_USER/VM_SSH_KEY) not provided
+
+======================================================================
+  SUITE 3: Lab 3 — Terraform Declarative IaC Provisioning
+======================================================================
+  [PASS] TC3.1  ( 2/ 2 pts |   206ms) Terraform files present & pass strict HCL formatting check
+         | Found 1 .tf files; HCL formatting valid
+  [PASS] TC3.2  ( 2/ 2 pts |   204ms) Zero hardcoded secrets/keys & state excluded via .gitignore
+         | Zero hardcoded secrets detected in Terraform configs
+  [FAIL] TC3.3  ( 0/ 3 pts |  9890ms) Terraform init & validate pass with 0 errors
+         ↳     }   ] } (expected='true', actual='false') 
+         | ASSERTION FAILED: terraform validate failed: {
+         |   "format_version": "1.0",
+         |   "valid": false,
+         |   "error_count": 1,
+         |   "warning_count": 0,
+         |   "diagnostics": [
+         |     {
+         |       "severity": "error",
+         |       "summary": "Failed to load plugin schemas",
+         |       "detail": "Error while loading schemas for plugin components: Failed to obtain provider schema: Could not load the schema for provider registry.terraform.io/kreuzwerker/docker: failed to instantiate provider \"registry.terraform.io/kreuzwerker/docker\" to obtain schema: Unrecognized remote plugin message: \nFailed to read any lines from plugin's stdout\nThis usually means\n  the plugin was not compiled for this architecture,\n  the plugin is missing dynamic-link libraries necessary to run,\n  the plugin is not executable by this process due to file permissions, or\n  the plugin failed to negotiate the initial go-plugin protocol handshake\n\nAdditional notes about plugin:\n  Path: .terraform/providers/registry.terraform.io/kreuzwerker/docker/3.9.0/linux_amd64/terraform-provider-docker_v3.9.0\n  Mode: -rwxr-xr-x\n  Owner: 1000 [agent] (current: 1000 [agent])\n  Group: 1000 [agent] (current: 1000 [agent])\n  ELF architecture: EM_X86_64 (current architecture: amd64)\n.."
+         |     }
+         |   ]
+         | } (expected='true', actual='false')
+  [PASS] TC3.4  ( 3/ 3 pts |   207ms) HCL defines provider, compute/container, network, tags & out
+         | HCL covers provider, compute/container, network/firewall, tags/labels, and output
+  [FAIL] TC3.5  ( 0/ 3 pts |  7070ms) Idempotency check: terraform plan returns exit code 0
+         ↳ ASSERTION FAILED: Terraform plan is not idempotent or errored (exit_code=1; expected 0 = zero drift) (expected='0', actual='1') 
+         | ASSERTION FAILED: Terraform plan is not idempotent or errored (exit_code=1; expected 0 = zero drift) (expected='0', actual='1')
+  [FAIL] TC3.6  ( 0/ 2 pts |   205ms) State tracks live resources (or verified clean destroy log)
+         ↳ ASSERTION FAILED: Expected >=2 provisioned resources in Terraform state (expected >= 2, actual=0) 
+         | ASSERTION FAILED: Expected >=2 provisioned resources in Terraform state (expected >= 2, actual=0)
+
+======================================================================
+  SUITE 4: Lab 4 — Kubernetes Deployment, Service & Chaos Self-Healing
+======================================================================
+  [PASS] TC4.1  ( 2/ 2 pts |   205ms) K8s YAML manifests contain Deployment, Service & core fields
+         | Static Kubernetes manifest structure verified
+  [SKIP] TC4.2  ( 0/ 2 pts |   204ms) Server-side dry-run passes against Kubernetes API server -> SKIPPED: kubectl not installed
+         | SKIPPED: kubectl not installed
+  [SKIP] TC4.3  ( 0/ 3 pts |   207ms) Deployment meets min replicas with 0 unavailable Pods -> SKIPPED: kubectl or jq not installed
+         | SKIPPED: kubectl or jq not installed
+  [SKIP] TC4.4  ( 0/ 3 pts |   204ms) All selector-matched Pods are Running and Ready -> SKIPPED: kubectl or jq not installed
+         | SKIPPED: kubectl or jq not installed
+  [SKIP] TC4.5  ( 0/ 3 pts |   204ms) Service exposes Pods via valid type & ready Endpoint IPs -> SKIPPED: kubectl or jq not installed
+         | SKIPPED: kubectl or jq not installed
+  [SKIP] TC4.6  ( 0/ 4 pts |   206ms) Chaos test: Pod deletion triggers self-healing with new UID -> SKIPPED: kubectl or jq not installed
+         | SKIPPED: kubectl or jq not installed
+  [SKIP] TC4.7  ( 0/ 3 pts |   208ms) Live HTTP traffic succeeds through Kubernetes Service -> SKIPPED: kubectl or curl not installed
+         | SKIPPED: kubectl or curl not installed
+
+======================================================================
+  SUITE 5: Lab 5 — Helm Chart Templating & Release Lifecycle Pipeline
+======================================================================
+  [PASS] TC5.1  ( 2/ 2 pts |   209ms) Helm chart layout valid & passes 'helm lint --strict'
+         | Helm chart structure valid and passed 'helm lint --strict'
+  [PASS] TC5.2  ( 4/ 4 pts |   204ms) Anti-hardcoding: --set overrides dynamically render templates
+         | Dynamic Go templating verified for tag, replicas, and service port
+  [SKIP] TC5.3  ( 0/ 3 pts |   203ms) Lifecycle [1/4]: Install v1 in sandbox creates Revision 1 -> SKIPPED: helm, kubectl, or jq missing
+         | SKIPPED: helm, kubectl, or jq missing
+  [SKIP] TC5.4  ( 0/ 3 pts |   205ms) Lifecycle [2/4]: Atomic upgrade to v2 creates Revision 2 -> SKIPPED: Depends on TC5.3 sandbox install
+         | SKIPPED: Depends on TC5.3 sandbox install
+  [SKIP] TC5.5  ( 0/ 3 pts |   206ms) Lifecycle [3/4]: Rollback to v1 creates monotonic Revision 3 -> SKIPPED: Depends on TC5.3/TC5.4 sandbox
+         | SKIPPED: Depends on TC5.3/TC5.4 sandbox
+  [SKIP] TC5.6  ( 0/ 3 pts |   205ms) Lifecycle [4/4]: Uninstall cleanly removes all K8s orphans -> SKIPPED: Depends on TC5.3 sandbox
+         | SKIPPED: Depends on TC5.3 sandbox
+
+======================================================================
+  SUITE 6: Lab 6 — Observability, Alerting & Dashboards
+======================================================================
+  [FAIL] TC6.1  ( 0/ 3 pts |   206ms) Prometheus healthy & scraping >=2 UP targets
+         ↳ ASSERTION FAILED: HTTP check failed for http://127.0.0.1:9090/-/healthy (expected regex=200, got=000) 
+         | ASSERTION FAILED: HTTP check failed for http://127.0.0.1:9090/-/healthy (expected regex=200, got=000)
+  [FAIL] TC6.2  ( 0/ 3 pts |   206ms) PromQL queries return active app/host telemetry vectors
+         ↳ curl: (7) Failed to connect to 127.0.0.1 port 9090 after 0 ms: Could not connect to server ASSERTION FAILED: PromQL 'up == 1' returned no active series (actual='' is not an integer) 
+         | curl: (7) Failed to connect to 127.0.0.1 port 9090 after 0 ms: Could not connect to server
+         | ASSERTION FAILED: PromQL 'up == 1' returned no active series (actual='' is not an integer)
+  [FAIL] TC6.3  ( 0/ 4 pts |   207ms) Prometheus alert rules cover latency & downtime/error rates
+         ↳ curl: (7) Failed to connect to 127.0.0.1 port 9090 after 0 ms: Could not connect to server ASSERTION FAILED: Expected at least 2 Prometheus alerting rules (latency + downtime/error), found  (actual='' is not an integer) 
+         | curl: (7) Failed to connect to 127.0.0.1 port 9090 after 0 ms: Could not connect to server
+         | ASSERTION FAILED: Expected at least 2 Prometheus alerting rules (latency + downtime/error), found  (actual='' is not an integer)
+  [FAIL] TC6.4  ( 0/ 3 pts |   205ms) Grafana healthy with verified Prometheus datasource
+         ↳ curl: (7) Failed to connect to 127.0.0.1 port 3002 after 0 ms: Could not connect to server ASSERTION FAILED: Grafana /api/health database not ok:  (expected='ok', actual='') 
+         | curl: (7) Failed to connect to 127.0.0.1 port 3002 after 0 ms: Could not connect to server
+         | ASSERTION FAILED: Grafana /api/health database not ok:  (expected='ok', actual='')
+  [FAIL] TC6.5  ( 0/ 4 pts |   205ms) Grafana custom dashboard has >=4 panels with live PromQL
+         ↳ curl: (7) Failed to connect to 127.0.0.1 port 3002 after 0 ms: Could not connect to server ASSERTION FAILED: No custom Grafana dashboards found 
+         | curl: (7) Failed to connect to 127.0.0.1 port 3002 after 0 ms: Could not connect to server
+         | ASSERTION FAILED: No custom Grafana dashboards found
+
+======================================================================
+  FINAL VERIFICATION SCORECARD (ssed-verify-20261217-134141)
+======================================================================
+  Passed : 8   |   Failed : 9   |   Skipped : 21
+  Score  : 19 / 100 points (19%)
+======================================================================
+[INFO]  JSON report written to: evidence/report.json
+[INFO]  JUnit XML report written to: evidence/junit.xml
+Verifier exit code: 1
