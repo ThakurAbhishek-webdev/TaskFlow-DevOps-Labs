@@ -15,3 +15,5 @@ verify.local.env
 evidence/live/
 
 terraform/destroy.log
+
+.taskflow-local-launcher

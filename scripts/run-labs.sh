@@ -135,7 +135,7 @@ lab3() {
 lab4() {
   echo "=== LAB 4 | Kubernetes ==="
   need minikube kubectl
-  minikube start -p "$profile" --driver=docker --cpus=4 --memory=4096
+  minikube start -p "$profile" --driver=docker --cpus="${MINIKUBE_CPUS:-4}" --memory="${MINIKUBE_MEMORY_MB:-4096}"
   kubectl config use-context "$profile"
   for image in "$frontend:1.0.0" "$backend:1.0.0" postgres:16-alpine redis:7-alpine; do
     docker image inspect "$image" >/dev/null 2>&1 || docker pull "$image"
