@@ -2,7 +2,11 @@
 
 This working branch contains the original TaskFlow app plus configuration for all six labs, an automation runner, conceptual answers and actual verification evidence. The original `verify.sh` contents are unchanged (only its executable bit changed).
 
-## Execution status
+## Final verification
+
+The local run passed all 38 tests for **100/100**. See the [final evidence](evidence/STATUS.md). The original setup notes below describe the initial environment before local deployment.
+
+## Initial execution status
 The source repository was cloned and the changes were committed in the local `devops-labs` branch. The connected GitHub account has read-only access to the original repository, so these commits were not pushed there. The downloadable project includes its Git history.
 
 The supplied environment lacks Docker, Multipass, Minikube and kubectl, and rejects Unix sockets used by Terraform provider plugins. Docker builds, container deployment, registry pushes, VM deployment, Terraform provisioning, Kubernetes rollout/chaos, live Helm revisions, live observability and live screenshots were **not completed here**. Helm lint and value overrides passed, both frontend version builds succeeded with npm, backend dependencies installed and JS syntax checked, Prometheus rule and config checks plus synthetic alert tests passed, and Terraform formatting passed. See `evidence/STATUS.md` and the original verifier's unmodified results.

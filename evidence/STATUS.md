@@ -1,6 +1,15 @@
 # Actual execution evidence — 17 December 2026
 
-## Original grading result
+## Final local run
+
+**100/100** — 38 passed, 0 failed, 0 skipped. The original verifier completed the strict suite with live Kubernetes recovery and a temporary Helm release. Terraform remained deployed with zero drift. Lab 2 ran on a separate Ubuntu VirtualBox VM. The Compose backend used internal port 3100 because another service occupied host port 3000.
+
+- [JSON report](verified/all-report.json) · [JUnit XML](verified/all-junit.xml) · [Full verification log](verified/final-grade.log)
+- [Screenshots and monitoring evidence](verified/) · [Written answers](../LAB_ANSWERS.md)
+
+## Earlier pre-deployment run
+
+The remaining notes and reports outside the verified folder describe the earlier environment.
 The original `verify.sh` was executed with `--suite all --allow-destructive --strict` and exported its genuine JSON and JUnit reports. Score: **19/100; 8 passed, 9 failed, 21 skipped**. Exit code: 1.
 
 - Passes: Dockerfile strict audit, versioned registry references, Terraform formatting/secret audit/resource coverage, Kubernetes structural audit, Helm strict lint, Helm value override checks.

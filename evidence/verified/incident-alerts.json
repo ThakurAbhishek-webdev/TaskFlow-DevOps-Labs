@@ -1,0 +1,1 @@
+{"status":"success","data":{"alerts":[{"labels":{"alertname":"TaskFlowBackendDown","instance":"backend:3100","job":"taskflow","severity":"critical"},"annotations":{"summary":"TaskFlow backend metrics endpoint is unreachable"},"state":"firing","activeAt":"2026-12-17T14:13:32.273721788Z","value":"0e+00"}]}}

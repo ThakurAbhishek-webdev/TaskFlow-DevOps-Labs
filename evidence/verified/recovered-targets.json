@@ -1,0 +1,22 @@
+[
+  {
+    "job": "cadvisor",
+    "health": "up",
+    "lastScrape": "2026-12-17T14:23:48.8461164Z"
+  },
+  {
+    "job": "node-exporter",
+    "health": "up",
+    "lastScrape": "2026-12-17T14:23:47.537944299Z"
+  },
+  {
+    "job": "prometheus",
+    "health": "up",
+    "lastScrape": "2026-12-17T14:23:48.427986751Z"
+  },
+  {
+    "job": "taskflow",
+    "health": "up",
+    "lastScrape": "2026-12-17T14:23:48.812512063Z"
+  }
+]
