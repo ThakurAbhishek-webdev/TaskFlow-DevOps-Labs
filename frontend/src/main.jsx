@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 const API = '/api';
+const release = import.meta.env.VITE_APP_VERSION || '1.0.0';
+// Lab 5: version 2 simulates a feature regression without corrupting data.
+const simulatedRegression = release === '2.0.0';
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token') || '');
   const [user, setUser] = useState(JSON.parse(localStorage.getItem('user') || 'null'));
@@ -74,7 +77,7 @@ function App() {
   if (!token) return <main className="auth-shell">
     <section className="auth-card">
       <div className="brand-mark">T</div><p className="eyebrow">DOCKER HANDS-ON PROJECT</p>
-      <h1>TaskFlow</h1><p className="muted">A simple space to organize your work.</p>
+      <h1>TaskFlow</h1><p className="muted">Release {release}{simulatedRegression ? " · Preview" : ""}</p><p className="muted">A simple space to organize your work.</p>
       <form onSubmit={authenticate}>
         {mode === 'register' && <label>Name<input required value={auth.name} onChange={e => setAuth({ ...auth, name: e.target.value })} /></label>}
         <label>Email<input type="email" required value={auth.email} onChange={e => setAuth({ ...auth, email: e.target.value })} /></label>
@@ -90,11 +93,11 @@ function App() {
     <header><div><div className="brand"><span className="brand-mark small">T</span><strong>TaskFlow</strong></div><p className="muted">Your work, in a clearer flow.</p></div><div className="profile"><span>{user?.name || 'Student'}</span><button className="outline" onClick={logout}>Log out</button></div></header>
     <section className="welcome"><div><p className="eyebrow">YOUR WORKSPACE</p><h1>Good to see you, {user?.name || 'there'}.</h1><p className="muted">Capture a task and keep moving forward.</p></div><div className="count"><strong>{tasks.length}</strong><span>total tasks</span></div></section>
     <section className="panel">
-      <h2>Add a task</h2>
+      <h2>Add a task</h2>{simulatedRegression && <p className="notice">Lab 5 simulated regression: task creation is temporarily disabled.</p>}
       <form className="task-form" onSubmit={addTask}>
         <input placeholder="What needs to get done?" required value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} />
         <input placeholder="Short description (optional)" value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
-        <button>Add task</button>
+        <button disabled={simulatedRegression}>Add task</button>
       </form>
     </section>
     <section className="task-section">
@@ -106,7 +109,7 @@ function App() {
       </article>)}</div>}
     </section>
     {message && <p className="notice">{message}</p>}
-    <footer>TaskFlow · React + Express + PostgreSQL + Redis</footer>
+    <footer>TaskFlow · Release {release} · React + Express + PostgreSQL + Redis</footer>
   </main>;
 }
 createRoot(document.getElementById('root')).render(<App />);
