@@ -13,3 +13,5 @@ junit.xml
 *.tfplan
 verify.local.env
 evidence/live/
+
+terraform/destroy.log
