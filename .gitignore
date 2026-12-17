@@ -7,3 +7,9 @@ dist/
 crash.log
 report.json
 junit.xml
+
+# Local lab secrets, runtime plans, and evidence
+*.auto.tfvars
+*.tfplan
+verify.local.env
+evidence/live/
