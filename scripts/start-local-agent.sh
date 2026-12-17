@@ -17,9 +17,12 @@ if [[ "$PWD" == /mnt/* ]]; then
   elif [[ ! -d "$destination" ]]; then
     mkdir -m 700 "$destination"
     cp -a "$PWD/." "$destination/"
+    chmod 700 "$destination"
     touch "$destination/.taskflow-local-launcher"
   fi
   cd "$destination"
+  # Windows extraction may mark every file executable; ignore spurious mode differences.
+  if command -v git >/dev/null && [[ -d .git ]]; then git config --local core.filemode false; fi
 fi
 chmod +x verify.sh scripts/*.sh
 export PATH="$HOME/.local/bin:$HOME/.codex/bin:$PATH"
