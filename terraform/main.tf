@@ -80,10 +80,9 @@ resource "docker_container" "postgres" {
     volume_name    = docker_volume.database.name
     container_path = "/var/lib/postgresql/data"
   }
-  volumes {
-    host_path      = abspath("${path.module}/../backend/db/init.sql")
-    container_path = "/docker-entrypoint-initdb.d/init.sql"
-    read_only      = true
+  upload {
+    content = file("${path.module}/../backend/db/init.sql")
+    file    = "/docker-entrypoint-initdb.d/init.sql"
   }
 }
 

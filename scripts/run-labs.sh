@@ -29,8 +29,10 @@ profile=${MINIKUBE_PROFILE:-ssed-lab}
 registry=localhost:5000
 frontend="$registry/ssed-frontend"
 backend="$registry/ssed-backend"
-compose() { docker compose -f docker-compose.yml "$@"; }
-monitor() { docker compose -f docker-compose.yml -f monitoring/compose.yml "$@"; }
+extra=()
+if [[ -n ${TASKFLOW_MOUNTS:-} ]]; then extra=(-f "$TASKFLOW_MOUNTS"); fi
+compose() { docker compose -f docker-compose.yml "${extra[@]}" "$@"; }
+monitor() { docker compose -f docker-compose.yml -f "${TASKFLOW_MONITOR:-monitoring/compose.yml}" "${extra[@]}" "$@"; }
 verify() {
   ./verify.sh -c verify.local.env --suite "$1" --strict --allow-destructive --json "evidence/live/$1-report.json" --junit "evidence/live/$1-junit.xml" -v
   # The stock verifier exits zero even when tests are skipped. The runner must
@@ -61,6 +63,10 @@ wait_url() {
   return 1
 }
 screenshot() {
+  if [[ -n ${TASKFLOW_CAPTURE:-} ]]; then
+    "$TASKFLOW_CAPTURE" "$1" || echo "Screenshot unavailable for $1"
+    return
+  fi
   # Screenshots are optional, only when a real graphical desktop is available.
   if [[ ${CAPTURE_SCREENSHOTS:-0} == 1 && -n ${DISPLAY:-} ]] && command -v gnome-screenshot >/dev/null; then
     gnome-screenshot -f "$PWD/evidence/live/$1.png" || echo "Screenshot unavailable for $1"
@@ -135,7 +141,7 @@ lab3() {
 lab4() {
   echo "=== LAB 4 | Kubernetes ==="
   need minikube kubectl
-  minikube start -p "$profile" --driver=docker --cpus="${MINIKUBE_CPUS:-4}" --memory="${MINIKUBE_MEMORY_MB:-4096}"
+  minikube status -p "$profile" >/dev/null 2>&1 || minikube start -p "$profile" --driver=docker --cpus="${MINIKUBE_CPUS:-4}" --memory="${MINIKUBE_MEMORY_MB:-4096}"
   kubectl config use-context "$profile"
   for image in "$frontend:1.0.0" "$backend:1.0.0" postgres:16-alpine redis:7-alpine; do
     docker image inspect "$image" >/dev/null 2>&1 || docker pull "$image"

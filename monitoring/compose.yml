@@ -26,7 +26,7 @@ services:
     pid: host
     command: ["--path.rootfs=/host"]
     volumes:
-      - /:/host:ro,rslave
+      - /:/host:ro
     restart: unless-stopped
     networks: [app-net]
   cadvisor:

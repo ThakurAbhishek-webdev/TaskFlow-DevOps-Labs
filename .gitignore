@@ -17,3 +17,5 @@ evidence/live/
 terraform/destroy.log
 
 .taskflow-local-launcher
+
+terraform/windows-local.tf
