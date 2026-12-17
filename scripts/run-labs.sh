@@ -138,6 +138,14 @@ lab3() {
     terraform_teardown
   fi
 }
+load_image() {
+  if [[ ${TASKFLOW_STREAM_IMAGES:-0} == 1 ]]; then
+    # Windows archive paths containing drive letters fail in Minikube 1.36.
+    docker save "$1" | docker exec -i "$profile" docker load
+  else
+    minikube -p "$profile" image load "$1"
+  fi
+}
 lab4() {
   echo "=== LAB 4 | Kubernetes ==="
   need minikube kubectl
@@ -145,7 +153,7 @@ lab4() {
   kubectl config use-context "$profile"
   for image in "$frontend:1.0.0" "$backend:1.0.0" postgres:16-alpine redis:7-alpine; do
     docker image inspect "$image" >/dev/null 2>&1 || docker pull "$image"
-    minikube -p "$profile" image load "$image"
+    load_image "$image"
   done
   if ! kubectl get secret taskflow-secrets -n default >/dev/null 2>&1; then
     kubectl create secret generic taskflow-secrets -n default --from-literal=db-password="$(openssl rand -hex 24)" --from-literal=jwt-secret="$(openssl rand -hex 32)"
@@ -166,7 +174,7 @@ lab5() {
   helm lint --strict helm/ssed-makeup
   docker build -t "$frontend:2.0.0" --build-arg VITE_APP_VERSION=2.0.0 frontend
   docker push "$frontend:2.0.0"
-  minikube -p "$profile" image load "$frontend:2.0.0"
+  load_image "$frontend:2.0.0"
   ns=ssed-release-demo
   if helm status ssed-release -n "$ns" >/dev/null 2>&1; then
     echo "Release already exists in $ns; clean it up intentionally before running Lab 5."; return 1
