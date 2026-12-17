@@ -92,6 +92,9 @@ lab3() {
   terraform -chdir=terraform state list
   wait_url http://127.0.0.1:8082/health
   terraform -chdir=terraform plan -detailed-exitcode -input=false
+  cp verify.local.env evidence/live/terraform-before-destroy.env
+  printf '\nTF_EXPECT_DESTROYED=false\n' >> evidence/live/terraform-before-destroy.env
+  ./verify.sh -c evidence/live/terraform-before-destroy.env --suite lab3 --strict -v --json evidence/live/lab3-before-destroy-report.json
   # Demonstrate a label update, followed by no-drift planning with the updated value.
   terraform -chdir=terraform plan -input=false -var='environment_label=lab3-updated' -out=updated.tfplan
   terraform -chdir=terraform show -no-color updated.tfplan
@@ -183,6 +186,7 @@ lab6() {
     ./verify.sh -c evidence/live/incident.env --suite lab6 --strict -v --json evidence/live/lab6-incident-report.json
   )
   wait_url http://127.0.0.1/health
+  sleep 10
   verify lab6
 }
 if [[ "$mode" == all ]]; then
